@@ -1,0 +1,40 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Simulador de Tráfico";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="display:flex; gap:24px; align-items:flex-start; padding:20px; flex-wrap:wrap;">
+
+    <div>
+        <canvas id="canvas" width="600" height="600"
+                style="border:2px solid #ccc; border-radius:8px; background:#2d5a1b; display:block;">
+        </canvas>
+    </div>
+
+    <div style="min-width:200px;">
+        <h4 style="margin-top:0;">Controles</h4>
+        <button id="btnIniciar" onclick="iniciar()" class="btn btn-success w-100 mb-2">Iniciar</button>
+        <button id="btnPausar" onclick="pausar()" class="btn btn-warning w-100 mb-2" disabled>Pausar</button>
+        <button id="btnReanudar" onclick="reanudar()" class="btn btn-primary w-100 mb-2" style="display:none;">Reanudar</button>
+        <button id="btnReiniciar" onclick="reiniciar()" class="btn btn-danger  w-100 mb-4" disabled>Reiniciar</button>
+
+        <label>Velocidad del tick</label>
+        <input type="range" id="sliderVelocidad" min="100" max="1000" value="500" step="100"
+               class="form-range mb-1" oninput="cambiarVelocidad(this.value)">
+        <small class="text-muted" id="lblVelocidad">500 ms / tick</small>
+
+        <hr />
+        <h5>Estadísticas</h5>
+        <p>Tick: <strong id="statTick">0</strong></p>
+        <p>Carros en pantalla: <strong id="statCarros">0</strong></p>
+        <p>Esperando en rojo: <strong id="statEsperando">0</strong></p>
+        <p>Carros pasados: <strong id="statPasados">0</strong></p>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/simulador.js"></script>
+}
