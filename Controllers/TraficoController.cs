@@ -57,5 +57,13 @@ namespace SimuladorTrafico.Controllers
             _servicio.Reiniciar();
             return Json(new { ok = true });
         }
+
+        // ── NUEVO: POST /Trafico/CambiarModo?modo=inteligente ──────────
+        [HttpPost]
+        public IActionResult CambiarModo(string modo)
+        {
+            _servicio.CambiarModo(modo);
+            return Json(new { ok = true, modo });
+        }
     }
 }

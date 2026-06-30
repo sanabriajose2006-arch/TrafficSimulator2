@@ -19,5 +19,9 @@
         public int DuracionVerde { get; set; } = 30;
         public int DuracionAmarillo { get; set; } = 8;
         public int DuracionRojo { get; set; } = 30;
+
+        // ── NUEVO: a qué cruce pertenece (1 o 2) ──────────────────────
+        // permite tener varios semáforos horizontales sin que se confundan
+        public int CruceId { get; set; } = 1;
     }
 }

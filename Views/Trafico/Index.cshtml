@@ -9,12 +9,12 @@
 <div style="display:flex; gap:24px; align-items:flex-start; padding:20px; flex-wrap:wrap;">
 
     <div>
-        <canvas id="canvas" width="600" height="600"
+        <canvas id="canvas" width="900" height="600"
                 style="border:2px solid #ccc; border-radius:8px; background:#2d5a1b; display:block;">
         </canvas>
     </div>
 
-    <div style="min-width:200px;">
+    <div style="min-width:220px;">
         <h4 style="margin-top:0;">Controles</h4>
         <button id="btnIniciar" onclick="iniciar()" class="btn btn-success w-100 mb-2">Iniciar</button>
         <button id="btnPausar" onclick="pausar()" class="btn btn-warning w-100 mb-2" disabled>Pausar</button>
@@ -27,11 +27,30 @@
         <small class="text-muted" id="lblVelocidad">500 ms / tick</small>
 
         <hr />
+        <h5>Modo de semáforos</h5>
+        <div class="btn-group w-100 mb-3" role="group">
+            <button id="btnModoNormal" onclick="cambiarModo('normal')"
+                    class="btn btn-outline-secondary active">Normal</button>
+            <button id="btnModoInteligente" onclick="cambiarModo('inteligente')"
+                    class="btn btn-outline-secondary">Inteligente</button>
+        </div>
+        <small class="text-muted" id="lblModoActivo">Modo activo: normal</small>
+
+        <hr />
         <h5>Estadísticas</h5>
         <p>Tick: <strong id="statTick">0</strong></p>
         <p>Carros en pantalla: <strong id="statCarros">0</strong></p>
         <p>Esperando en rojo: <strong id="statEsperando">0</strong></p>
         <p>Carros pasados: <strong id="statPasados">0</strong></p>
+        <p>Espera promedio (modo actual): <strong id="statEsperaPromedio">0</strong> ticks</p>
+        <p>Espera promedio normal: <strong id="statEsperaNormal">0</strong> ticks</p>
+        <p>Espera promedio inteligente: <strong id="statEsperaInteligente">0</strong> ticks</p>
+
+        <hr />
+        <h5>Comparativa normal vs inteligente</h5>
+        <canvas id="canvasGrafica" width="220" height="160"
+                style="border:1px solid #ddd; border-radius:6px; background:#fff;">
+        </canvas>
     </div>
 </div>
 
